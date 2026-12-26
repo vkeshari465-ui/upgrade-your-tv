@@ -527,7 +527,18 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         root = findViewById(R.id.root);
         root.setBackgroundColor(cfg.backgroundColor);
         ColourTheme colours = ColourTheme.of(Welcome.prefs(this).getString(ColourTheme.KEY, ""));
-        if (colours != ColourTheme.DEFAULT) root.setBackground(colours.background());
+        if (colours != ColourTheme.DEFAULT) {
+            root.setBackground(colours.background());
+            ((ViewGroup) findViewById(R.id.root)).addView(new AuroraView(this), 1);
+        }
+        for (int id : new int[]{R.id.rocketButton, R.id.buddyButton}) {
+            android.animation.ObjectAnimator bob = android.animation.ObjectAnimator.ofFloat(
+                    findViewById(id), View.TRANSLATION_Y, 0f, -10 * density);
+            bob.setDuration(900);
+            bob.setRepeatCount(android.animation.ValueAnimator.INFINITE);
+            bob.setRepeatMode(android.animation.ValueAnimator.REVERSE);
+            bob.start();
+        }
         findViewById(R.id.rocketButton).setOnClickListener(v -> startActivity(new Intent(this, CleanerActivity.class)));
         findViewById(R.id.buddyButton).setOnClickListener(v -> startActivity(new Intent(this, AssistantActivity.class)));
         // root fills the window with an opaque colour (Config keeps background_color opaque), so the window's own
@@ -571,6 +582,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         greetingColor = greeting.getCurrentTextColor();
         ColourTheme picked = ColourTheme.of(Welcome.prefs(this).getString(ColourTheme.KEY, ""));
         if (picked != ColourTheme.DEFAULT) greetingColor = picked.accent;
+        if (picked != ColourTheme.DEFAULT) {
+            greeting.setTextSize(22f);
+            greeting.setShadowLayer(18f, 0f, 0f, picked.accent);
+        }
         if (!cfg.showGreeting) greeting.setVisibility(View.GONE);
         // Keep the other header layouts as designed: their extra lines change the block's centre.
         if (!cfg.showGreeting && !cfg.dateBelowClock && !cfg.shamsiDate && !cfg.lunarDate
