@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="upgrade_brand" translatable="false">Upgrade Your TV</string>
+    <string name="upgrade_name_title" translatable="false">Your name</string>
+    <string name="upgrade_name_row" translatable="false">Your name: %1$s</string>
+    <string name="upgrade_voice_row" translatable="false">Welcome voice: %1$s</string>
+    <string name="upgrade_lang_row" translatable="false">Welcome language: %1$s</string>
+    <string name="upgrade_theme_row" translatable="false">Colour theme: %1$s</string>
+    <string name="upgrade_cleaner" translatable="false">App Cleaner</string>
+    <string name="upgrade_assistant" translatable="false">Assistant</string>
+    <string name="upgrade_manage" translatable="false">Manage apps</string>
+    <string name="upgrade_ask" translatable="false">Type: open youtube</string>
+    <string name="upgrade_speak" translatable="false">Speak</string>
+</resources>

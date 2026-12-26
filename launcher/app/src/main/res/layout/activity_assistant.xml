@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#FF101419"
+    android:gravity="center" android:orientation="vertical" android:padding="48dp">
+    <com.gathin.tvhome.BuddyView android:layout_width="150dp" android:layout_height="150dp"
+        android:contentDescription="@string/upgrade_assistant" />
+    <TextView android:id="@+id/assistantReply" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_margin="20dp" android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="22sp" />
+    <EditText android:id="@+id/assistantInput" android:layout_width="420dp" android:layout_height="wrap_content"
+        android:hint="@string/upgrade_ask" android:imeOptions="actionGo" android:inputType="text"
+        android:textColor="#FFFFFFFF" android:textColorHint="#FFACB8C1" />
+    <Button android:id="@+id/assistantMic" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="@string/upgrade_speak" />
+</LinearLayout>
