@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -26,3 +26,9 @@ jobs:
         with:
           name: upgrade-your-tv-apk
           path: launcher/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp launcher/app/build/outputs/apk/debug/app-debug.apk upgrade-your-tv.apk
+          gh release create "v${{ github.run_number }}" upgrade-your-tv.apk --title "Upgrade Your TV v${{ github.run_number }}" --notes "Android TV / Google TV APK (debug build)"
