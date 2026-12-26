@@ -17,11 +17,19 @@ jobs:
       - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           packages: platforms;android-34 build-tools;34.0.0
+      - name: Keep the signing key between builds
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.android/debug.keystore
+          key: debug-keystore-v1
       - name: Build
         working-directory: launcher
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon :app:assembleDebug
+          mkdir -p phone/src/main/assets
+          cp app/build/outputs/apk/debug/app-debug.apk phone/src/main/assets/tv.apk
+          ./gradlew --no-daemon :phone:assembleDebug
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: upgrade-your-tv-apk
@@ -31,4 +39,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cp launcher/app/build/outputs/apk/debug/app-debug.apk upgrade-your-tv.apk
-          gh release create "v${{ github.run_number }}" upgrade-your-tv.apk --title "Upgrade Your TV v${{ github.run_number }}" --notes "Android TV / Google TV APK (debug build)"
+          cp launcher/phone/build/outputs/apk/debug/phone-debug.apk upgrade-tv-phone.apk
+          gh release create "v${{ github.run_number }}" upgrade-your-tv.apk upgrade-tv-phone.apk --title "Upgrade Your TV v${{ github.run_number }}" --notes "upgrade-tv-phone.apk for the phone, upgrade-your-tv.apk for the TV (debug builds)"
